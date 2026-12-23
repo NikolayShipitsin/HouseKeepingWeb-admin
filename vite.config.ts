@@ -12,8 +12,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'HouseKeeping',
-        short_name: 'HouseKeeping',
+        name: 'HouseKeeping Admin',
+        short_name: 'HK Admin',
         display: 'standalone',
         start_url: '/',
         background_color: '#f6f7f9',
@@ -30,7 +30,7 @@ export default defineConfig({
       },
     }),
   ],
-  server: { proxy },
+  server: { port: 5174, proxy }, // 5173 занимает приложение горничной
   preview: { proxy },
   test: { environment: 'jsdom', include: ['src/**/*.test.ts'] },
 })

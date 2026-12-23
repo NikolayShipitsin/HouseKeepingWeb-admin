@@ -77,7 +77,7 @@ function UnitForm({ unit }: { unit?: Unit }) {
     setBase(next)
     setDraft(next)
     setChecked(false)
-    if (!unit) navigate(`/admin/units/${id}`, { replace: true })
+    if (!unit) navigate(`/units/${id}`, { replace: true })
   })
 
   const dirty = !same(draft, base)
@@ -95,7 +95,7 @@ function UnitForm({ unit }: { unit?: Unit }) {
   const layouts = [...new Set([...Object.keys(t.layouts), ...(draft.layout ? [draft.layout] : [])])]
   return (
     <>
-      <Link to="/admin/units" className="crumb"><Icon name="back" size={16} />{a.toUnits}</Link>
+      <Link to="/units" className="crumb"><Icon name="back" size={16} />{a.toUnits}</Link>
       <form onSubmit={submit} className="stack" noValidate>
         <header className="head sticky">
           <div className="row wrap">
@@ -235,7 +235,7 @@ function DefaultChecklist({ value, onChange }: { value: string | null; onChange:
         ))}
       </div>
       {checklists.length === 0 && <p className="muted">{a.noChecklists}</p>}
-      <Link to="/admin/checklists" className="link">{a.editChecklists}</Link>
+      <Link to="/checklists" className="link">{a.editChecklists}</Link>
     </section>
   )
 }
@@ -254,7 +254,7 @@ function History({ unitId }: { unitId: string }) {
             <tbody>
               {tasks.slice(0, 10).map((task) => (
                 <tr key={task.task_id}>
-                  <td><Link to={`/admin/tasks/${task.task_id}`}>{moment(task.finished_at ?? task.due_at ?? task.created_at, t)}</Link></td>
+                  <td><Link to={`/tasks/${task.task_id}`}>{moment(task.finished_at ?? task.due_at ?? task.created_at, t)}</Link></td>
                   <td>{task.checklist_title}</td>
                   <td>{task.maid_name ?? a.unassigned}</td>
                   <td>

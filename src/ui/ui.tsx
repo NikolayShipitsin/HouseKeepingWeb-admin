@@ -12,7 +12,6 @@ const paths = {
   refresh: 'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7',
   home: 'M3 11l9-7 9 7v9H3zM9 20v-6h6v6',
   hotel: 'M3 21V8l9-5 9 5v13M9 21v-6h6v6M8 10h.01M16 10h.01',
-  pin: 'M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 6.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
   up: 'M18 15l-6-6-6 6',
   plus: 'M12 5v14M5 12h14',
   close: 'M6 6l12 12M18 6L6 18',
@@ -22,7 +21,6 @@ const paths = {
   units: 'M3 21V9l9-6 9 6v12M9 21v-6h6v6',
   checklists: 'M9 11l3 3 8-8M20 12v7H4V5h11',
   staff: 'M16 19c0-2.5-2-4-4-4s-4 1.5-4 4M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 18c0-2-1.2-3.2-2.8-3.7M17 6.5a2.5 2.5 0 0 1 0 4.8',
-  key: 'M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM11 12l9-9M16 7l3 3',
 }
 
 export function Icon({ name, size = 20, width = 2 }: { name: keyof typeof paths; size?: number; width?: number }) {
@@ -127,3 +125,11 @@ export function LoadError({ error, retry }: { error: unknown; retry: () => void 
 
 export const initials = (name: string) =>
   name.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => [...word][0]).join('').toUpperCase()
+
+export function Progress({ done, total }: { done: number; total: number }) {
+  return (
+    <span className="progress">
+      <span style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
+    </span>
+  )
+}

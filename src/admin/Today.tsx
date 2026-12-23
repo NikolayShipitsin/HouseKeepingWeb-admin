@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import type { TaskStatus } from '../api/types.ts'
-import { Progress } from '../maid/TaskList.tsx'
-import { Button, ButtonLink, Icon, initials } from '../ui/ui.tsx'
+import { Button, ButtonLink, Icon, initials, Progress } from '../ui/ui.tsx'
 import type { AdminTask } from './api.ts'
 import { dayOf, dayToDate, isDay, shiftDay } from './days.ts'
 import { NewTask } from './NewTask.tsx'
@@ -50,8 +49,8 @@ export function Today() {
           <h2>{a.setupTitle}</h2>
           <p>{a.setupText}</p>
           <div className="row wrap">
-            <ButtonLink className="button plain" to="/admin/checklists">{a.checklists}</ButtonLink>
-            <ButtonLink className="button plain" to="/admin/units/new">{a.addUnit}</ButtonLink>
+            <ButtonLink className="button plain" to="/checklists">{a.checklists}</ButtonLink>
+            <ButtonLink className="button plain" to="/units/new">{a.addUnit}</ButtonLink>
           </div>
         </section>
       )}
@@ -93,7 +92,7 @@ function Board({ tasks }: { tasks: AdminTask[] }) {
 function TaskCard({ task }: { task: AdminTask }) {
   const { a } = useText()
   return (
-    <Link to={`/admin/tasks/${task.task_id}`} className="board-card">
+    <Link to={`/tasks/${task.task_id}`} className="board-card">
       <span className="row between"><b>{task.unit_name}</b><TaskTime task={task} /></span>
       <span className="muted">{task.checklist_title}</span>
       <span className="row person">

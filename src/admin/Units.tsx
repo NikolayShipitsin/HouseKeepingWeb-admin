@@ -19,7 +19,7 @@ export function Units() {
           <h1>{a.units}</h1>
           <p className="sub">{units.data && a.unitsCount(count(true), count(false))}</p>
         </div>
-        <ButtonLink to="/admin/units/new"><Icon name="plus" size={18} />{a.addUnit}</ButtonLink>
+        <ButtonLink to="/units/new"><Icon name="plus" size={18} />{a.addUnit}</ButtonLink>
       </header>
       <Loaded query={units}>{(data) => <UnitTable units={data} />}</Loaded>
     </>
@@ -67,7 +67,7 @@ function UnitTable({ units }: { units: UnitRow[] }) {
             {shown.map((unit) => (
               <tr key={unit.id}>
                 <th scope="row">
-                  <Link to={`/admin/units/${unit.id}`}>{unit.name}</Link>
+                  <Link to={`/units/${unit.id}`}>{unit.name}</Link>
                   {unit.address && <span className="muted">{unit.address}</span>}
                 </th>
                 <td>{unit.layout ? (t.layouts[unit.layout] ?? unit.layout) : '–'}</td>
@@ -88,7 +88,7 @@ function UnitToday({ tasks }: { tasks: AdminTask[] }) {
   const { a } = useText()
   if (tasks.length === 0) return '–'
   return tasks.map((task) => (
-    <Link key={task.task_id} to={`/admin/tasks/${task.task_id}`} className="task-line">
+    <Link key={task.task_id} to={`/tasks/${task.task_id}`} className="task-line">
       {task.maid_name ?? a.unassigned} <TaskTime task={task} />
     </Link>
   ))

@@ -1,6 +1,7 @@
 import { Link, Navigate, NavLink, Outlet, Route, Routes } from 'react-router'
 import { PlaceMenu } from '../places/PlaceMenu.tsx'
-import { logout, useActiveSession, useMe } from '../session/account.ts'
+import { useActiveSession, useMe } from '../session/account.ts'
+import { session } from '../session/session.ts'
 import { Icon, initials, LanguageSwitch } from '../ui/ui.tsx'
 import './admin.css'
 import { Checklists } from './Checklists.tsx'
@@ -13,8 +14,7 @@ import { Today } from './Today.tsx'
 import { NewUnit, UnitScreen } from './UnitScreen.tsx'
 import { Units } from './Units.tsx'
 
-/** Админка отеля. Загружается отдельно, чтобы горничная не скачивала лишнее */
-export default function AdminArea() {
+export function AdminArea() {
   const { companyId } = useActiveSession()
   return (
     <Routes>
@@ -28,7 +28,7 @@ export default function AdminArea() {
         <Route path="checklists/:checklistId?" element={<Checklists />} />
         <Route path="staff" element={<Staff />} />
         <Route path="hotels" element={<Hotels />} />
-        <Route path="*" element={<Navigate to="/admin" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
   )
@@ -41,12 +41,12 @@ function Layout() {
   return (
     <div className="desk">
       <aside className="sidebar">
-        <PlaceMenu footer={(close) => <Link to="/admin/hotels" className="text-button" onClick={close}>{a.allHotels}</Link>} />
+        <PlaceMenu footer={(close) => <Link to="/hotels" className="text-button" onClick={close}>{a.allHotels}</Link>} />
         <nav aria-label={a.sections}>
-          <NavLink to="/admin" end><Icon name="today" />{a.today}</NavLink>
-          <NavLink to="/admin/units"><Icon name="units" />{a.units}</NavLink>
-          <NavLink to="/admin/checklists"><Icon name="checklists" />{a.checklists}</NavLink>
-          <NavLink to="/admin/staff"><Icon name="staff" />{a.staff}</NavLink>
+          <NavLink to="/" end><Icon name="today" />{a.today}</NavLink>
+          <NavLink to="/units"><Icon name="units" />{a.units}</NavLink>
+          <NavLink to="/checklists"><Icon name="checklists" />{a.checklists}</NavLink>
+          <NavLink to="/staff"><Icon name="staff" />{a.staff}</NavLink>
         </nav>
         <div className="sidebar-foot">
           <div className="row">
@@ -55,7 +55,7 @@ function Layout() {
           </div>
           <div className="row between">
             <LanguageSwitch />
-            <button type="button" className="text-button" onClick={() => void logout()}>{t.logout}</button>
+            <button type="button" className="text-button" onClick={() => session.clear()}>{t.logout}</button>
           </div>
         </div>
       </aside>

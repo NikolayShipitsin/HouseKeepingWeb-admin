@@ -110,7 +110,7 @@ function Found({ person, phone, busy, onAdd }: {
 
 function StaffTable({ people }: { people: StaffMember[] }) {
   const { a, t } = useText()
-  const { userId, role: myRole } = useActiveSession()
+  const { userId } = useActiveSession()
   const { data: today = [] } = useBoard(dayOf(new Date()))
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<'all' | Role>('all')
@@ -149,7 +149,7 @@ function StaffTable({ people }: { people: StaffMember[] }) {
                 <td><RoleTag role={person.role} /></td>
                 <td>{person.role === 'MAID' ? <Load tasks={today.filter((task) => task.maid_id === person.company_user_id)} /> : '–'}</td>
                 <td className="right">
-                  {person.user_id === userId && person.role === myRole
+                  {person.user_id === userId && person.role === 'ADMIN'
                     ? <span className="muted">{a.you}</span>
                     : (
                       <button

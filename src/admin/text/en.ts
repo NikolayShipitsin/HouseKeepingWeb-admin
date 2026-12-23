@@ -23,13 +23,11 @@ export const en: AdminText = {
   nothingFound: 'Nothing found',
   conflict: 'The data changed while you were looking. Check it and try again.',
 
-  hotelsSub: 'All hotels where you have a role. The admin area always shows one selected hotel: its apartments, staff and cleanings.',
+  hotelsSub: 'All hotels where you are an admin. The admin area always shows one selected hotel: its apartments, staff and cleanings.',
   hotelStats: (units, staff, tasks) =>
     `${plural(units, 'apartment')} · ${plural(staff, 'employee')} · ${plural(tasks, 'cleaning')} today`,
-  maidOnly: 'You are a housekeeper here, there is no admin area',
   openNow: 'Open now',
   openAdmin: 'Open admin area',
-  openMaid: 'Open my cleanings',
   newHotel: 'New hotel',
   name: 'Name',
   createHotel: 'Create hotel',

@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import type { Role, Workplace } from '../api/types.ts'
+import type { Company, Role } from '../api/types.ts'
 import { usePlaceSwitch } from '../places/Places.tsx'
-import { placeKey, useActiveSession, useWorkplaces } from '../session/account.ts'
+import { useActiveSession, useWorkplaces } from '../session/account.ts'
 import { Button, Field, Icon, initials } from '../ui/ui.tsx'
 import { Failure, Loaded } from './parts.tsx'
 import { useAdminMutation, useHotels } from './queries.ts'
@@ -28,38 +28,33 @@ export function Hotels() {
   )
 }
 
-function HotelCards({ places }: { places: Workplace[] }) {
+function HotelCards({ places }: { places: Company[] }) {
   const { a } = useText()
   const { companyId } = useActiveSession()
   const { data: hotels = [] } = useHotels()
   const change = usePlaceSwitch()
-  const ids = [...new Set(places.map((place) => place.company_id))]
 
   return (
     <>
       <div className="hotels">
-        {ids.map((id) => {
-          const own = places.filter((place) => place.company_id === id)
-          const roles = own.map((place) => place.role)
-          const target = own.find((place) => place.role === 'ADMIN') ?? own[0]!
-          const admin = target.role === 'ADMIN'
-          const stats = hotels.find((hotel) => hotel.id === id)
-          const busy = change.isPending && change.variables && placeKey(change.variables) === placeKey(target)
+        {places.map((place) => {
+          const stats = hotels.find((hotel) => hotel.id === place.company_id)
+          const current = place.company_id === companyId
           return (
-            <article key={id} className={`card stack ${id === companyId ? 'current' : ''}`}>
+            <article key={place.company_id} className={`card stack ${current ? 'current' : ''}`}>
               <div className="row">
-                <span className="avatar" aria-hidden="true">{initials(target.company_name)}</span>
-                <h2 className="grow">{target.company_name}</h2>
+                <span className="avatar" aria-hidden="true">{initials(place.company_name)}</span>
+                <h2 className="grow">{place.company_name}</h2>
               </div>
-              <div className="row wrap">{roles.map((role) => <RoleTag key={role} role={role} />)}</div>
-              <span className="muted">
-                {admin ? stats && a.hotelStats(stats.units_count, stats.staff_count, stats.tasks_today) : a.maidOnly}
-              </span>
-              {id === companyId
+              <span className="muted">{stats && a.hotelStats(stats.units_count, stats.staff_count, stats.tasks_today)}</span>
+              {current
                 ? <span className="open-now"><Icon name="check" /> {a.openNow}</span>
                 : (
-                  <Button className="button plain" busy={busy} disabled={change.isPending} onClick={() => change.mutate(target)}>
-                    {admin ? a.openAdmin : a.openMaid}
+                  <Button
+                    className="button plain" busy={change.isPending && change.variables === place}
+                    disabled={change.isPending} onClick={() => change.mutate(place)}
+                  >
+                    {a.openAdmin}
                   </Button>
                 )}
             </article>

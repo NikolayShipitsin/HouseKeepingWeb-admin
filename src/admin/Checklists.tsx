@@ -9,7 +9,7 @@ import { SkipReasons } from './SkipReasons.tsx'
 import { clean, groupOrder, isSame, isValid, saveTemplate, toTemplate, type DraftItem } from './template.ts'
 import { useText } from './text/text.ts'
 
-/** Адрес /admin/checklists/reasons: у чек-листов на этом месте стоит UUID, поэтому совпасть они не могут */
+/** Адрес /checklists/reasons: у чек-листов на этом месте стоит UUID, поэтому совпасть они не могут */
 const REASONS = 'reasons'
 
 export function Checklists() {
@@ -29,7 +29,7 @@ export function Checklists() {
       <Loaded query={checklists}>
         {(all) => {
           const first = all.find((list) => list.is_active) ?? all[0]
-          if (!checklistId && first) return <Navigate to={`/admin/checklists/${first.id}`} replace />
+          if (!checklistId && first) return <Navigate to={`/checklists/${first.id}`} replace />
           return (
             <div className="with-nav">
               <Templates all={all} />
@@ -48,7 +48,7 @@ export function Checklists() {
 function Templates({ all }: { all: Checklist[] }) {
   const { a } = useText()
   const link = (list: Checklist) => (
-    <NavLink key={list.id} to={`/admin/checklists/${list.id}`}>
+    <NavLink key={list.id} to={`/checklists/${list.id}`}>
       <b>{list.title}</b>
       <span className="muted">{a.itemsCount(list.items_count)} · {a.usedIn(list.units_count)}</span>
     </NavLink>
@@ -60,7 +60,7 @@ function Templates({ all }: { all: Checklist[] }) {
       {archived.length > 0 && <h2 className="section">{a.archive}</h2>}
       {archived.map(link)}
       <hr />
-      <NavLink to={`/admin/checklists/${REASONS}`}>
+      <NavLink to={`/checklists/${REASONS}`}>
         <b>{a.reasons}</b>
         <span className="muted">{a.reasonsNav}</span>
       </NavLink>
@@ -75,7 +75,7 @@ function NewChecklist({ onClose }: { onClose: () => void }) {
   const [checked, setChecked] = useState(false)
   const create = useAdminMutation((api) => api.createChecklist(title.trim()), ({ id }) => {
     onClose()
-    navigate(`/admin/checklists/${id}`)
+    navigate(`/checklists/${id}`)
   })
   const submit = (event: FormEvent) => {
     event.preventDefault()

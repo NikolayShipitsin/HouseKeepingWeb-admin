@@ -26,11 +26,11 @@ function Task({ task }: { task: TaskReview }) {
 
   return (
     <>
-      <Link to="/admin" className="crumb"><Icon name="back" size={16} />{a.today}</Link>
+      <Link to="/" className="crumb"><Icon name="back" size={16} />{a.today}</Link>
       <header>
         <div className="row wrap"><h1>{task.unit_name}</h1><TaskTag status={task.status} /></div>
         <p className="sub">{summary(task, a, t)}</p>
-        <Link to={`/admin/units/${task.unit_id}`} className="link">{a.openUnit}</Link>
+        <Link to={`/units/${task.unit_id}`} className="link">{a.openUnit}</Link>
       </header>
       <div className="with-side">
         <div className="groups">

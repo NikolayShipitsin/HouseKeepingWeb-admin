@@ -1,8 +1,5 @@
-import { devices } from '@playwright/test'
 import { call, createChecklist, createUnit, link, sql } from '../scripts/hotel.ts'
 import { expect, login, test } from './fixture.ts'
-
-test.use({ ...devices['Desktop Chrome'], channel: 'chrome', viewport: { width: 1440, height: 900 } })
 
 test('с пустого отеля до принятой уборки', async ({ page, world }) => {
   await world.hotel('Отель Один')
@@ -129,8 +126,8 @@ test('свой отель, переключение на месте и три я
   await expect(page.getByText('это вы')).toBeVisible()
 
   await page.getByRole('button', { name: /Вейк Лофт/ }).click()
-  await expect(page).toHaveURL(/\/admin\/staff$/)
-  await page.getByRole('group', { name: 'Один аккаунт, разные отели и роли' }).getByRole('button', { name: /Отель Один/ }).click()
+  await expect(page).toHaveURL(/\/staff$/)
+  await page.getByRole('group', { name: 'Один аккаунт, разные отели' }).getByRole('button', { name: /Отель Один/ }).click()
   await expect(page.getByRole('heading', { name: 'Сегодня' })).toBeVisible()
 
   await page.getByRole('button', { name: 'KA' }).click()
@@ -139,7 +136,7 @@ test('свой отель, переключение на месте и три я
   await page.getByRole('button', { name: 'Next day' }).click()
   await expect(page).toHaveURL(/day=/)
   await page.getByRole('button', { name: 'Today' }).click()
-  await expect(page).toHaveURL(/\/admin$/)
+  await expect(page).toHaveURL(/:4174\/$/)
 })
 
 test('правка уборки, увольнение и несохранённые изменения', async ({ page, world }) => {
@@ -167,7 +164,7 @@ test('правка уборки, увольнение и несохранённ�
   await page.getByRole('dialog').getByRole('button', { name: 'Убрать из отеля' }).click()
   await expect(page.getByText('Лика Тестовая: доступ к отелю закрыт. Без исполнителя: 1 уборка.')).toBeVisible()
 
-  await page.goto(`/admin/tasks/${taskId}`)
+  await page.goto(`/tasks/${taskId}`)
   await page.getByRole('button', { name: 'Отменить уборку' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Отменить уборку' }).click()
   await expect(page.getByText('Уборка отменена')).toBeVisible()
